@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="FoodExpress.Aplication/FoodExpress.Aplication.csproj" />
+  <Project Path="FoodExpress.Core/FoodExpress.Core.csproj" />
+  <Project Path="FoodExpress.Infrastructure/FoodExpress.Infrastructure.csproj" />
+  <Project Path="FoodExpress.UI/FoodExpress.UI.csproj" />
+</Solution>
