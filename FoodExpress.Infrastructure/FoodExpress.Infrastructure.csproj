@@ -10,8 +10,4 @@
     <ProjectReference Include="..\FoodExpress.Core\FoodExpress.Core.csproj" />
   </ItemGroup>
 
-  <ItemGroup>
-    <Folder Include="Repositories\" />
-  </ItemGroup>
-
 </Project>

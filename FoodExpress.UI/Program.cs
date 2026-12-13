@@ -1,10 +1,14 @@
-﻿namespace FoodExpress.UI
+﻿using FoodExpress.UI.Menus;
+
+namespace FoodExpress.UI
 {
     internal class Program
     {
         static void Main(string[] args)
         {
-            Console.WriteLine("Hello, World!");
+            MainMenu mainMenu = new();
+
+            mainMenu.ShowMenu();
         }
     }
 }

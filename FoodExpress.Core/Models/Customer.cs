@@ -4,7 +4,8 @@ using System.Text;
 
 namespace FoodExpress.Core.Models
 {
-    internal class Customer : User
+    public class Customer : User
     {
+    
     }
 }

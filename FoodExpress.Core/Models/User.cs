@@ -4,22 +4,21 @@ using System.Text;
 
 namespace FoodExpress.Core.Models
 {
-    internal abstract class User
+    public enum UserRole
     {
-		public enum UserRole
-		{
-			Customer,
-			Admin
-		}
+        Customer,
+        Admin
+    }
+
+    public abstract class User
+	{
+
+		
+
+		
+		public int Id { get; set; }
 
 
-		//Id
-        public int Id { get; set; }
-
-		//Id
-
-
-		//Username
 		private string _username;
 
 		public string Username
@@ -28,23 +27,17 @@ namespace FoodExpress.Core.Models
 			set { _username = value; }
 		}
 
-        //Username
 
 
-        //Email
+		private string _email;
 
-        private string _email;
-
-        public string Email
-        {
-            get { return _email; }
-            set { _email = value; }
-        }
-
-		//Email
+		public string Email
+		{
+			get { return _email; }
+			set { _email = value; }
+		}
 
 
-		//Password
 		private string _password;
 
 		public string Password
@@ -53,7 +46,32 @@ namespace FoodExpress.Core.Models
 			set { _password = value; }
 		}
 
-		//Password
+		private bool _isActive;
+
+		public bool IsActive
+		{
+			get { return _isActive; }
+			set { _isActive = value; }
+		}
+
+		private int _verificationCode;
+
+		public int VerificationCode
+		{
+			get { return _verificationCode; }
+			set { _verificationCode = value; }
+		}
+
+
+		private bool _isVerified;
+
+		public bool IsVerified
+		{
+			get { return _isVerified; }
+			set { _isVerified = value; }
+		}
+
+
 
 		private UserRole _role;
 
@@ -63,5 +81,16 @@ namespace FoodExpress.Core.Models
 			set { _role = value; }
 		}
 
+	
+
+
+
+		//Methods
+
+		public override string? ToString()
+		{
+			return $"{Id}|{_username}|{_email}|{_password}|{_isActive}|{_isVerified}|{_role}";
+
+		}
 	}
 }
