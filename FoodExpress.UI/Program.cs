@@ -1,4 +1,8 @@
-﻿using FoodExpress.UI.Menus;
+﻿using FoodExpress.Aplication.Services.Implementations;
+using FoodExpress.Aplication.Services.Interfaces;
+using FoodExpress.Core.Interfaces;
+using FoodExpress.Infrastructure.Repositories;
+using FoodExpress.UI.Menus;
 
 namespace FoodExpress.UI
 {
@@ -6,7 +10,11 @@ namespace FoodExpress.UI
     {
         static void Main(string[] args)
         {
-            MainMenu mainMenu = new();
+            IUserRepository userRepository = new UserRepository();
+            IEmailService emailSevrice = new EmailService();
+
+            IUserService userService = new UserService(userRepository, emailSevrice);
+            MainMenu mainMenu = new(userService);
 
             mainMenu.ShowMenu();
         }

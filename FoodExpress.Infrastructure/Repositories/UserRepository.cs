@@ -1,13 +1,14 @@
-﻿using FoodExpress.Core.Models;
+﻿using FoodExpress.Core.Interfaces;
+using FoodExpress.Core.Models;
 using System;
 using System.Collections.Generic;
 using System.Text;
 
 namespace FoodExpress.Infrastructure.Repositories
 {
-    internal class UserRepository
+    public class UserRepository : IUserRepository
     {
-        private string _path = @"C:\Users\Home\source\repos\FoodExpress.UI\FoodExpress.Infrastructure\Data\Customer.txt";
+        private readonly string _path = @"C:\Users\Home\source\repos\FoodExpress.UI\FoodExpress.Infrastructure\Data\User.txt";
 
 
         public List<User> GetAll()

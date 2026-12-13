@@ -13,40 +13,85 @@ namespace FoodExpress.Core.Models
     public abstract class User
 	{
 
-		
-
-		
-		public int Id { get; set; }
-
-
-		private string _username;
-
-		public string Username
-		{
-			get { return _username; }
-			set { _username = value; }
-		}
 
 
 
-		private string _email;
+        public int Id { get; set; }
 
-		public string Email
-		{
-			get { return _email; }
-			set { _email = value; }
-		}
+        private string _username;
+        public string Username
+        {
+            get { return _username; }
+            set
+            {
+                if (string.IsNullOrWhiteSpace(value))
+                    throw new ArgumentException("Username არ შეიძლება იყოს ცარიელი");
 
+                if (value.Length < 3)
+                    throw new ArgumentException("Username მინიმუმ 3 სიმბოლო უნდა იყოს");
 
-		private string _password;
+                if (value.Contains('|'))
+                    throw new ArgumentException("Username-ში სიმბოლო '|' დაუშვებელია");
 
-		public string Password
-		{
-			get { return _password; }
-			set { _password = value; }
-		}
+                _username = value.Trim();
+            }
+        }
 
-		private bool _isActive;
+        private string _email;
+        public string Email
+        {
+            get { return _email; }
+            set
+            {
+                if (string.IsNullOrWhiteSpace(value))
+                    throw new ArgumentException("Email Can't Be Empty");
+
+                if (!IsValidEmail(value))
+                    throw new ArgumentException("Email Format is Incorect");
+
+                _email = value.Trim();
+            }
+        }
+
+        private string _password;
+        public string Password
+        {
+            get { return _password; }
+            set
+            {
+                if (string.IsNullOrWhiteSpace(value))
+                    throw new ArgumentException("");
+
+                if (value.Length < 8)
+                    throw new ArgumentException("");
+
+                if (!value.Any(char.IsUpper))
+                    throw new ArgumentException("");
+
+                if (!value.Any(char.IsDigit))
+                    throw new ArgumentException("");
+
+                if (!value.Any(c => !char.IsLetterOrDigit(c)))
+                    throw new ArgumentException("");
+
+                _password = value;
+            }
+        }
+
+        private static bool IsValidEmail(string email)
+        {
+            try
+            {
+                var address = new System.Net.Mail.MailAddress(email);
+                return address.Address == email.Trim();
+            }
+            catch
+            {
+                return false;
+            }
+        }
+
+        private bool _isActive;
 
 		public bool IsActive
 		{
@@ -54,9 +99,9 @@ namespace FoodExpress.Core.Models
 			set { _isActive = value; }
 		}
 
-		private int _verificationCode;
+		private string _verificationCode;
 
-		public int VerificationCode
+		public string VerificationCode
 		{
 			get { return _verificationCode; }
 			set { _verificationCode = value; }

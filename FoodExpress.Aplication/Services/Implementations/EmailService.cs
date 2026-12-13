@@ -1,4 +1,5 @@
-﻿using System;
+﻿using FoodExpress.Aplication.Services.Interfaces;
+using System;
 using System.Collections.Generic;
 using System.Net;
 using System.Net.Mail;
@@ -6,12 +7,12 @@ using System.Text;
 
 namespace FoodExpress.Aplication.Services.Implementations
 {
-    public class EmailService
+    public class EmailService : IEmailService
     {
-        //
-        public static void SendEmail(string to, string subject, string body)
+        
+        public void SendEmail(string to, string subject, string body)
         {
-            SmtpClient smtpClient = new SmtpClient();
+            SmtpClient smtpClient = new SmtpClient("smtp.gmail.com", 587);
             smtpClient.UseDefaultCredentials = false;
             smtpClient.Credentials = new NetworkCredential("foodexpress.verificat10n@gmail.com", "mkvq ysgt sxpm zzfc");
             smtpClient.EnableSsl = true;
