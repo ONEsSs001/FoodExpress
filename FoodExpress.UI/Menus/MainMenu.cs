@@ -1,6 +1,7 @@
 ﻿using FoodExpress.Aplication.Services.Implementations;
 using FoodExpress.Aplication.Services.Interfaces;
 using FoodExpress.Core.Models;
+using FoodExpress.Infrastructure.Repositories;
 using System;
 using System.Collections.Generic;
 using System.Security.Cryptography;
@@ -10,17 +11,16 @@ namespace FoodExpress.UI.Menus
 {
 
 
-    internal class MainMenu
+    public class MainMenu
     {
         private readonly IUserService _userService;
-
-        // ადმინად რეგისტრაციისთვის საჭირო საიდუმლო კოდი.
-        // რეალურ პროექტში გადაიტანე appsettings-ში / გარემოს ცვლადში.
-        private const string AdminAccessCode = "ADMIN-2026";
-
-        public MainMenu(IUserService userService)
+        private readonly LogRepository _logRepository;
+        private readonly CustomerMenu _customerMenu;
+        public MainMenu(IUserService userService, LogRepository logRepository, CustomerMenu customerMenu)
         {
             _userService = userService;
+            _logRepository = logRepository;
+            _customerMenu = customerMenu;
         }
 
         public void ShowMenu()
@@ -43,15 +43,20 @@ namespace FoodExpress.UI.Menus
                 {
                     case "1":
                         RegisterUser();
+                        Console.Clear();
                         break;
                     case "2":
-                        Console.WriteLine("Login selected.");
+                        LoginUser();
+
+                     
                         break;
                     case "3":
-                        Console.WriteLine("Verification selected.");
+                        VerifyUser();
+                        Console.Clear();
+
                         break;
                     case "0":
-                        Console.WriteLine("Exiting the application. Goodbye!");
+                     
                         running = false;
                         break;
                     default:
@@ -111,11 +116,7 @@ namespace FoodExpress.UI.Menus
             Console.WriteLine("Enter user email");
             customer.Email = Console.ReadLine();
            
-            customer.IsActive = true;
-            string code = RandomNumberGenerator.GetInt32(100000, 1000000).ToString();
-
-            customer.VerificationCode = code;
-            customer.IsVerified = false;
+           
           
             customer.Role = UserRole.Customer;
 
@@ -126,9 +127,67 @@ namespace FoodExpress.UI.Menus
 
         private void RegisterAsAdmin()
         {
+            Customer customer = new();
+            Console.WriteLine("Enter user name");
+            customer.Username = Console.ReadLine();
+            Console.WriteLine("Enter user password");
+
+            customer.Password = BCrypt.Net.BCrypt.HashPassword(Console.ReadLine());
+            Console.WriteLine("Enter user email");
+            customer.Email = Console.ReadLine();
+
            
+            customer.Role = UserRole.Admin;
+
+
+
+            _userService.Registration(customer);
         }
 
-       
+
+        private void LoginUser()
+        {
+            Console.WriteLine("Enter user email");
+            string email = Console.ReadLine();
+            Console.WriteLine("Enter user password");
+            string password = Console.ReadLine();
+            _userService.LogIn(email, password);
+
+            _logRepository.Log($"User {email} logged in.");
+
+            if (_userService.FindUserByEmail(email).Role == UserRole.Customer)
+            {
+                _customerMenu.ShowCustomerMenu();
+            }
+            else
+            {
+               
+            }
         }
+
+
+        private void VerifyUser()
+        {
+            Console.WriteLine("Enter email");
+            string email = Console.ReadLine();
+            Console.WriteLine("Enter verification code");
+            string code = Console.ReadLine();
+
+            var user = _userService.FindUserByEmail(email);
+
+            if (user.VerificationCode == code)
+            {
+                user.IsVerified = true;
+                _userService.UpdateUser(user);
+                Console.WriteLine("User verified successfully");
+                _logRepository.Log($"User {email} verified successfully.");
+            }
+            else
+            {
+                Console.WriteLine("Invalid verification code");
+                _logRepository.Log($"User {email} Invalid verification code {code}");
+            }
+         
+        }
+    }
     }

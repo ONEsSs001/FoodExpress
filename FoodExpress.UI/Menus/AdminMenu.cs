@@ -4,7 +4,11 @@ using System.Text;
 
 namespace FoodExpress.UI.Menus
 {
-    internal class AdminMenu
+    public class AdminMenu
     {
+    public void ShowAdminMenu()
+        {
+
+        }
     }
 }

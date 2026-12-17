@@ -10,11 +10,15 @@ namespace FoodExpress.UI
     {
         static void Main(string[] args)
         {
+            IRestaurantRepository restaurantRepository = new RestaurantRepository();
+            IRestaurantService restaurantService = new RestaurantService(restaurantRepository);
+            LogRepository logRepository = new LogRepository();
             IUserRepository userRepository = new UserRepository();
             IEmailService emailSevrice = new EmailService();
+            CustomerMenu customerMenu = new CustomerMenu(restaurantService);
 
             IUserService userService = new UserService(userRepository, emailSevrice);
-            MainMenu mainMenu = new(userService);
+            MainMenu mainMenu = new(userService, logRepository, customerMenu);
 
             mainMenu.ShowMenu();
         }

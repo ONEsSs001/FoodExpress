@@ -2,6 +2,7 @@
 using FoodExpress.Core.Models;
 using System;
 using System.Collections.Generic;
+using System.Security.Cryptography;
 using System.Text;
 
 namespace FoodExpress.Infrastructure.Repositories
@@ -18,7 +19,7 @@ namespace FoodExpress.Infrastructure.Repositories
             foreach (var line in File.ReadAllLines(_path))
             {
                 var p = line.Split('|');
-                var role = Enum.Parse<UserRole>(p[6], true);
+                var role = Enum.Parse<UserRole>(p[7]);
 
                 User newUser = role switch
                 {
@@ -32,7 +33,8 @@ namespace FoodExpress.Infrastructure.Repositories
                 newUser.Email = p[2];
                 newUser.Password = p[3];
                 newUser.IsActive = bool.Parse(p[4]);
-                newUser.IsVerified = bool.Parse(p[5]);
+                newUser.VerificationCode = p[5];
+                newUser.IsVerified = bool.Parse(p[6]);
                 newUser.Role = role;
 
                 users.Add(newUser);
@@ -55,11 +57,15 @@ namespace FoodExpress.Infrastructure.Repositories
 
         {
             var users = GetAll();
+            
+
+           
 
             if (users.Any())
                 user.Id = users.Max(item => item.Id) + 1;
             else
                 user.Id = 1;
+           
 
             File.AppendAllLines(_path, [user.ToString()]);
         }

@@ -91,7 +91,7 @@ namespace FoodExpress.Core.Models
             }
         }
 
-        private bool _isActive;
+        private bool _isActive = false;
 
 		public bool IsActive
 		{
@@ -99,7 +99,7 @@ namespace FoodExpress.Core.Models
 			set { _isActive = value; }
 		}
 
-		private string _verificationCode;
+        private string _verificationCode;
 
 		public string VerificationCode
 		{
@@ -108,7 +108,7 @@ namespace FoodExpress.Core.Models
 		}
 
 
-		private bool _isVerified;
+		private bool _isVerified = false;
 
 		public bool IsVerified
 		{
@@ -134,7 +134,7 @@ namespace FoodExpress.Core.Models
 
 		public override string? ToString()
 		{
-			return $"{Id}|{_username}|{_email}|{_password}|{_isActive}|{_isVerified}|{_role}";
+			return $"{Id}|{_username}|{_email}|{_password}|{_isActive}|{_verificationCode}|{_isVerified}|{_role}";
 
 		}
 	}

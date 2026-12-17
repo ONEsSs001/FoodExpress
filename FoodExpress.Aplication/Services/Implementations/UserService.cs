@@ -3,6 +3,7 @@ using FoodExpress.Core.Interfaces;
 using FoodExpress.Core.Models;
 using System;
 using System.Collections.Generic;
+using System.Security.Cryptography;
 using System.Text;
 
 namespace FoodExpress.Aplication.Services.Implementations
@@ -15,9 +16,9 @@ namespace FoodExpress.Aplication.Services.Implementations
         {
             _userRepository = userRepository;
             _emailService = emailService;
-         
+
         }
-        
+
         public void Registration(User user)
         {
             var existingUser = _userRepository.FindUserByEmail(user.Email);
@@ -26,7 +27,7 @@ namespace FoodExpress.Aplication.Services.Implementations
                 throw new Exception("User with this email already exists.");
             }
 
-          
+            user.VerificationCode = RandomNumberGenerator.GetInt32(100000, 1000000).ToString();
 
             #region Html 
             string emailBody = $@"
@@ -205,8 +206,8 @@ namespace FoodExpress.Aplication.Services.Implementations
 
 </body>
 </html>
-" ;
-#endregion
+";
+            #endregion
 
             _emailService.SendEmail(user.Email, "Welcome to the Cinema Application", emailBody);
 
@@ -214,8 +215,37 @@ namespace FoodExpress.Aplication.Services.Implementations
             _userRepository.Register(user);
         }
 
-       
+
+        public void LogIn(string email, string password)
+        {
+            var user = _userRepository.FindUserByEmail(email);
+
+
+            if (user.IsVerified)
+            {
+                if (BCrypt.Net.BCrypt.Verify(password, user.Password))
+                {
+                    Console.WriteLine("Loged In Successfully");
+                }
+            }
+            else
+            {
+                Console.WriteLine("first you need to verify");
+            }
+
+
+
 
         }
-    }
 
+        public void UpdateUser(User user)
+        {
+            _userRepository.UpdateUser(user);
+        }
+
+        public User FindUserByEmail(string email)
+        {
+            return _userRepository.FindUserByEmail(email);
+        }
+    }
+}

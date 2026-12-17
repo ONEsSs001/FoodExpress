@@ -1,0 +1,3 @@
+﻿R01 | Pizza House | Pizza | true
+R02 | Burger Time | Burger | true
+R03 | Soup & Salad | Healthy | false
