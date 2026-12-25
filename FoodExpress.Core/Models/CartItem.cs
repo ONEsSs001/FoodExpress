@@ -6,11 +6,11 @@ namespace FoodExpress.Core.Models
 {
     public class CartItem
     {
-        private string _menuItemId;
-        public string MenuItemId
+        private string _itemID;
+        public string ItemID
         {
-            get { return _menuItemId; }
-            set { _menuItemId = value; }
+            get { return _itemID; }
+            set { _itemID = value; }
         }
 
         private string _name;

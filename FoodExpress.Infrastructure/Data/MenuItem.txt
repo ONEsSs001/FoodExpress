@@ -1,0 +1,7 @@
+﻿P01|R01|Pizza|Margherita|Pizza|Large;Thin|24.00|true
+P02|R01|Pizza|Pepperoni|Pizza|Medium;Thick|27.00|true
+D01|R01|Drink|Lemonade|Drink|500|5.50|true
+S01|R01|Dessert|Tiramisu|Dessert|150g|9.00|false
+B01|R02|Burger|Cheeseburger|Burger|Beef;true|14.00|true
+SL1|R03|Salad|Caesar|Salad|Caesar;false|11.00|true
+SP1|R03|Soup|Tomato Soup|Soup|300;true|8.00|true

@@ -1,0 +1,14 @@
+﻿[
+  {
+    "Code": "WELCOME10",
+    "Type": "Percent",
+    "Value": 10,
+    "ExpiresAt": "2027-12-31T23:59:00"
+  },
+  {
+    "Code": "SAVE5",
+    "Type": "Fixed",
+    "Value": 5.00,
+    "ExpiresAt": "2027-06-30T23:59:00"
+  }
+]

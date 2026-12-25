@@ -19,14 +19,15 @@ namespace FoodExpress.Core.Models
             get { return _hasCheese; }
             set { _hasCheese = value; }
         }
-        public override void DisplayDetails()
+
+        public Burger()
         {
-            throw new NotImplementedException();
+            Type = "Burger";
         }
 
-        public override decimal GetFinalPrice()
+        public override string Details
         {
-            throw new NotImplementedException();
+            get { return $"{MeatType};{HasCheese}"; }
         }
     }
 }

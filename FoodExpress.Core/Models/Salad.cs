@@ -19,14 +19,15 @@ namespace FoodExpress.Core.Models
             get { return _isVegan; }
             set { _isVegan = value; }
         }
-        public override void DisplayDetails()
+
+        public Salad()
         {
-            throw new NotImplementedException();
+            Type = "Salad";
         }
 
-        public override decimal GetFinalPrice()
+        public override string Details
         {
-            throw new NotImplementedException();
+            get { return $"{Dressing};{IsVegan}"; }
         }
     }
 }

@@ -6,18 +6,18 @@ namespace FoodExpress.Core.Models
 {
     public class OrderItem
     {
-        private string _orderId;
-        public string OrderId
+        private string _orderID;
+        public string OrderID
         {
-            get { return _orderId; }
-            set { _orderId = value; }
+            get { return _orderID; }
+            set { _orderID = value; }
         }
 
-        private string _menuItemId;
-        public string MenuItemId
+        private string _itemID;
+        public string ItemID
         {
-            get { return _menuItemId; }
-            set { _menuItemId = value; }
+            get { return _itemID; }
+            set { _itemID = value; }
         }
 
         private string _name;

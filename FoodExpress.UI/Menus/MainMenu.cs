@@ -6,6 +6,7 @@ using System;
 using System.Collections.Generic;
 using System.Security.Cryptography;
 using System.Text;
+using static FoodExpress.Core.Models.Enum.Enums;
 
 namespace FoodExpress.UI.Menus
 {
@@ -102,26 +103,42 @@ namespace FoodExpress.UI.Menus
             }
         }
 
+        private Gender ReadGender()
+        {
+            while (true)
+            {
+                Console.WriteLine("Choose gender:");
+                Console.WriteLine("1. Male");
+                Console.WriteLine("2. Female");
+                Console.WriteLine("3. Other");
 
+                switch (Console.ReadLine())
+                {
+                    case "1": return Gender.Male;
+                    case "2": return Gender.Female;
+                    case "3": return Gender.Other;
+                    default:
+                        Console.WriteLine("Invalid choice. Try again.\n");
+                        break;
+                }
+            }
+        }
 
         private void RegisterAsCustomer()
         {
-            
             Customer customer = new();
             Console.WriteLine("Enter user name");
             customer.Username = Console.ReadLine();
             Console.WriteLine("Enter user password");
-          
+
             customer.Password = BCrypt.Net.BCrypt.HashPassword(Console.ReadLine());
             Console.WriteLine("Enter user email");
             customer.Email = Console.ReadLine();
-           
-           
-          
+
+            customer.Gender = ReadGender();
+
             customer.Role = UserRole.Customer;
-
-           
-
+      
             _userService.Registration(customer);
         }
 
@@ -155,13 +172,15 @@ namespace FoodExpress.UI.Menus
 
             _logRepository.Log($"User {email} logged in.");
 
-            if (_userService.FindUserByEmail(email).Role == UserRole.Customer)
+            var user = _userService.FindUserByEmail(email);
+
+            if (user is Customer customer && BCrypt.Net.BCrypt.Verify(password, user.Password))
             {
-                _customerMenu.ShowCustomerMenu();
+                _customerMenu.ShowCustomerMenu(customer);
             }
             else
             {
-               
+                
             }
         }
 

@@ -1,1 +1,1 @@
-1|ooo|u2rwwrj1dm@ruutukf.com|$2a$11$./x8chY8/0oHEgA2aQmL.u5YjMLPVgY4V0d.IDxdNC48LPF1/ziNq|False|577766|True|Customer
+1|oooo|o@o|$2a$11$MAyJRiIVZtichq/VkIEK4um.rvxThWpuN5v9A7yoWYymoqu7IuZCW|True|461691|True|Customer|Male|DefaultBoy

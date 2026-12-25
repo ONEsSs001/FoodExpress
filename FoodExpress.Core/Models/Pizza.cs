@@ -7,21 +7,27 @@ namespace FoodExpress.Core.Models
     public class Pizza : MenuItem
     {
         private string _size;
-
         public string Size
         {
             get { return _size; }
             set { _size = value; }
         }
 
-        public override void DisplayDetails()
+        private string _dough;
+        public string Dough
         {
-            throw new NotImplementedException();
+            get { return _dough; }
+            set { _dough = value; }
         }
 
-        public override decimal GetFinalPrice()
+        public Pizza()
         {
-            throw new NotImplementedException();
+            Type = "Pizza";
+        }
+
+        public override string Details
+        {
+            get { return $"{Size};{Dough}"; }
         }
     }
 }

@@ -23,6 +23,7 @@ namespace FoodExpress.Aplication.Services.Implementations
             return _restaurantRepository.GetAllRestaurants()
                 .Select(r => new RestaurantDTO
                 {
+                    Id = r.Id,
                     Name = r.Name,
                     Category = r.Category,
                     IsOpen = r.IsOpen

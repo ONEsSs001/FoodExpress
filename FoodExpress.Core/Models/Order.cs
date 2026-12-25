@@ -14,11 +14,11 @@ namespace FoodExpress.Core.Models
             set { _id = value; }
         }
 
-        private int _customerId;
-        public int CustomerId
+        private int _userID;
+        public int UserID
         {
-            get { return _customerId; }
-            set { _customerId = value; }
+            get { return _userID; }
+            set { _userID = value; }
         }
 
         private DateTime _createdAt;
@@ -65,11 +65,40 @@ namespace FoodExpress.Core.Models
             get { return Subtotal + DeliveryFee - Discount; }
         }
 
-        private OrderStatus _status;
+        private OrderStatus _status = OrderStatus.Created;
         public OrderStatus Status
         {
             get { return _status; }
             private set { _status = value; }
+        }
+
+        public void AddItem(OrderItem item)
+        {
+            _items.Add(item);
+        }
+        public void RestoreStatus(OrderStatus status)
+        {
+            Status = status;
+        }
+        public void Confirm() => ChangeStatus(OrderStatus.Created, OrderStatus.Confirmed);
+        public void StartPreparing() => ChangeStatus(OrderStatus.Confirmed, OrderStatus.Preparing);
+        public void SendForDelivery() => ChangeStatus(OrderStatus.Preparing, OrderStatus.OnTheWay);
+        public void CompleteDelivery() => ChangeStatus(OrderStatus.OnTheWay, OrderStatus.Delivered);
+
+        public void Cancel()
+        {
+            if (Status != OrderStatus.Created && Status != OrderStatus.Confirmed)
+                throw new InvalidOperationException("Order can be cancelled only when Created or Confirmed.");
+
+            Status = OrderStatus.Cancelled;
+        }
+
+        private void ChangeStatus(OrderStatus from, OrderStatus to)
+        {
+            if (Status != from)
+                throw new InvalidOperationException($"Cannot change status from {Status} to {to}.");
+
+            Status = to;
         }
     }
 }

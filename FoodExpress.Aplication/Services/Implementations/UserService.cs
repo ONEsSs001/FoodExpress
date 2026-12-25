@@ -5,6 +5,7 @@ using System;
 using System.Collections.Generic;
 using System.Security.Cryptography;
 using System.Text;
+using static FoodExpress.Core.Models.Enum.Enums;
 
 namespace FoodExpress.Aplication.Services.Implementations
 {
@@ -211,7 +212,10 @@ namespace FoodExpress.Aplication.Services.Implementations
 
             _emailService.SendEmail(user.Email, "Welcome to the Cinema Application", emailBody);
 
-
+            if (user is Customer customer)
+            {
+                customer.ProfilePicture = GetDefaultAvatar(customer.Gender);
+            }
             _userRepository.Register(user);
         }
 
@@ -247,5 +251,21 @@ namespace FoodExpress.Aplication.Services.Implementations
         {
             return _userRepository.FindUserByEmail(email);
         }
+
+        private AvatarType GetDefaultAvatar(Gender gender)
+        {
+            switch (gender)
+            {
+                case Gender.Male:
+                    return AvatarType.DefaultBoy;
+                case Gender.Female:
+                    return AvatarType.DefaultGirl;
+                default:
+                    return AvatarType.DefaultNeutral;
+            }
+
+        }
+
+       
     }
 }

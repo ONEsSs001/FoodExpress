@@ -12,14 +12,15 @@ namespace FoodExpress.Core.Models
             get { return _volumeMl; }
             set { _volumeMl = value; }
         }
-        public override void DisplayDetails()
+
+        public Drink()
         {
-            throw new NotImplementedException();
+            Type = "Drink";
         }
 
-        public override decimal GetFinalPrice()
+        public override string Details
         {
-            throw new NotImplementedException();
+            get { return $"{VolumeMl}"; }
         }
     }
 }

@@ -4,6 +4,7 @@ using System;
 using System.Collections.Generic;
 using System.Security.Cryptography;
 using System.Text;
+using static FoodExpress.Core.Models.Enum.Enums;
 
 namespace FoodExpress.Infrastructure.Repositories
 {
@@ -36,7 +37,11 @@ namespace FoodExpress.Infrastructure.Repositories
                 newUser.VerificationCode = p[5];
                 newUser.IsVerified = bool.Parse(p[6]);
                 newUser.Role = role;
-
+                if (newUser is Customer customer && p.Length >= 10)
+                {
+                    customer.Gender = Enum.Parse<Gender>(p[8]);
+                    customer.ProfilePicture = Enum.Parse<AvatarType>(p[9]);
+                }
                 users.Add(newUser);
             }
 
@@ -82,7 +87,11 @@ namespace FoodExpress.Infrastructure.Repositories
             userToUpdate.VerificationCode = user.VerificationCode;
             userToUpdate.IsVerified = user.IsVerified;
             userToUpdate.Role = user.Role;
-
+            if (userToUpdate is Customer customer)
+            {
+               
+               
+            }
             File.WriteAllLines(_path, users.Select(item => item.ToString()));   
         }
         public void DeleteUser(int id)

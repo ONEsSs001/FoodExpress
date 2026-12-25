@@ -19,14 +19,15 @@ namespace FoodExpress.Core.Models
             get { return _isSpicy; }
             set { _isSpicy = value; }
         }
-        public override void DisplayDetails()
+
+        public Soup()
         {
-            throw new NotImplementedException();
+            Type = "Soup";
         }
 
-        public override decimal GetFinalPrice()
+        public override string Details
         {
-            throw new NotImplementedException();
+            get { return $"{VolumeMl};{IsSpicy}"; }
         }
     }
 }

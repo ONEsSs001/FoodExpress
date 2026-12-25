@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Text;
 
 namespace FoodExpress.Core.Models
@@ -65,7 +66,19 @@ namespace FoodExpress.Core.Models
 		}
 
 
-        public abstract decimal GetFinalPrice();
-        public abstract void DisplayDetails();
+        public virtual decimal GetFinalPrice()
+		{
+			return Price;
+		}
+
+		public abstract string Details { get; }
+        public virtual string DisplayDetails()
+        {
+            return $"[{ItemID}] {Name} | {Category} | {GetFinalPrice():0.00} ₾ | {(IsAvailable ? "Available" : "Unavailable")}";
+        }
+        public override string ToString()
+        {
+            return $"{ItemID}|{RestaurantID}|{Type}|{Name}|{Category}|{Details}|{Price.ToString("0.00", CultureInfo.InvariantCulture)}|{IsAvailable}";
+        }
     }
 }
